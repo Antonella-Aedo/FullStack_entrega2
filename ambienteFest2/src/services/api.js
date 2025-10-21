@@ -189,12 +189,12 @@ export const testAPI = {
   // Probar conectividad con Xano
   testConnection: async () => {
     try {
-      console.log('🔍 Probando conexión con:', api.defaults.baseURL);
+  console.log('Probando conexión con:', api.defaults.baseURL);
       
-      // Primero, probar un endpoint simple
-      console.log('📡 Intentando GET /usuarios...');
-      const response = await api.get('/usuarios');
-      console.log(' Conexión exitosa:', response.status, response.data);
+  // Primero, probar un endpoint simple
+  console.log('Intentando GET /usuarios...');
+  const response = await api.get('/usuarios');
+  console.log('Conexión exitosa:', response.status, response.data);
       return { success: true, data: response.data };
     } catch (error) {
       console.error(' Error de conexión:', {
@@ -218,7 +218,7 @@ export const testAPI = {
     
     for (const endpoint of endpoints) {
       try {
-        console.log(`📡 Probando GET ${endpoint}...`);
+        console.log(` Probando GET ${endpoint}...`);
         const response = await api.get(endpoint);
         results[endpoint] = { 
           success: true, 
@@ -236,7 +236,7 @@ export const testAPI = {
       }
     }
     
-    console.log('📊 Resultados completos:', results);
+    console.log(' Resultados completos:', results);
     return results;
   },
 
@@ -293,19 +293,19 @@ export const testAPI = {
         role_id: 1
       };
 
-      console.log('🔬 Test signup (auth API) - payload:', { email, name: signupPayload.name });
+      console.log(' Test signup (auth API) - payload:', { email, name: signupPayload.name });
 
       // Intentar signup vía authAPI
       const signupResult = await authAPI.signup(signupPayload);
-      console.log('✅ Resultado signup:', signupResult);
+      console.log(' Resultado signup:', signupResult);
 
       // Intentar login con las mismas credenciales
       const loginResult = await authAPI.login(email, password);
-      console.log('✅ Resultado login:', loginResult);
+      console.log('Resultado login:', loginResult);
 
       return { success: true, signup: signupResult, login: loginResult };
     } catch (err) {
-      console.error('❌ testSignupAuth falló:', err.response?.data || err.message || err);
+      console.error(' testSignupAuth falló:', err.response?.data || err.message || err);
       return { success: false, error: err.response?.data || err.message || err };
     }
   },
@@ -313,24 +313,24 @@ export const testAPI = {
   // Test directo con datos mínimos (sin mapeo)
   testMinimalUser: async () => {
     try {
-      console.log('🧪 Probando usuario con datos mínimos directos...');
+      console.log(' Probando usuario con datos mínimos directos...');
       
       const testUser = {
         name: "Test User",
         last_name: "Test Lastname", 
         email: "minimal" + Date.now() + "@test.com",
         password: "123456",
-        run: "12345678-9", // ⚠️ Agregado: campo run obligatorio
+        run: "12345678-9", // Agregado: campo run obligatorio
         role_id: 2
       };
       
-      console.log('📤 Datos enviados:', JSON.stringify(testUser, null, 2));
+      console.log(' Datos enviados:', JSON.stringify(testUser, null, 2));
       
       const response = await api.post('/user', testUser);
-      console.log('✅ Usuario mínimo creado:', response.data);
+      console.log('Usuario mínimo creado:', response.data);
       return { success: true, data: response.data };
     } catch (error) {
-      console.error('❌ Error con usuario mínimo:', {
+      console.error(' Error con usuario mínimo:', {
         status: error.response?.status,
         data: JSON.stringify(error.response?.data, null, 2),
         message: error.message
@@ -342,7 +342,7 @@ export const testAPI = {
   // Test sin campo run (por si es opcional)
   testUserWithoutRun: async () => {
     try {
-      console.log('🧪 Probando sin campo RUN...');
+      console.log(' Probando sin campo RUN...');
       
       const testUser = {
         name: "No RUN User",
@@ -350,16 +350,16 @@ export const testAPI = {
         email: "norun" + Date.now() + "@test.com",
         password: "123456",
         role_id: 2
-        // ⚠️ SIN campo run
+        // SIN campo run
       };
       
-      console.log('📤 Datos sin RUN:', JSON.stringify(testUser, null, 2));
+      console.log(' Datos sin RUN:', JSON.stringify(testUser, null, 2));
       
       const response = await api.post('/user', testUser);
-      console.log('✅ Usuario sin RUN creado:', response.data);
+      console.log(' Usuario sin RUN creado:', response.data);
       return { success: true, data: response.data };
     } catch (error) {
-      console.error('❌ Error sin RUN:', {
+      console.error(' Error sin RUN:', {
         status: error.response?.status,
         data: JSON.stringify(error.response?.data, null, 2),
         message: error.message
@@ -375,12 +375,12 @@ export const testAPI = {
       'https://x8ki-letl-twmt.n7.xano.io/api:KBcldO_7'
     ];
 
-    console.log('🔄 Probando ambas APIs...');
+    console.log(' Probando ambas APIs...');
     const results = [];
 
     for (let i = 0; i < apis.length; i++) {
       const apiUrl = apis[i];
-      console.log(`🔌 Probando API ${i + 1}: ${apiUrl}`);
+    console.log(`Probando API ${i + 1}: ${apiUrl}`);
       
       try {
         // Crear instancia temporal de axios
@@ -392,7 +392,7 @@ export const testAPI = {
 
         // Probar GET /user
         const getUsersResponse = await tempApi.get('/user');
-        console.log(`✅ API ${i + 1} - GET /user: OK (${getUsersResponse.data?.length || 0} usuarios)`);
+        console.log(` API ${i + 1} - GET /user: OK (${getUsersResponse.data?.length || 0} usuarios)`);
         
         // Probar POST /user
         const testUser = {
@@ -405,7 +405,7 @@ export const testAPI = {
         };
         
         const createUserResponse = await tempApi.post('/user', testUser);
-        console.log(`✅ API ${i + 1} - POST /user: OK - Usuario creado`);
+        console.log(` API ${i + 1} - POST /user: OK - Usuario creado`);
         
         results.push({
           api: apiUrl,
@@ -418,7 +418,7 @@ export const testAPI = {
         return { success: true, workingAPI: apiUrl, results };
         
       } catch (error) {
-        console.log(`❌ API ${i + 1} - Error: ${error.response?.status} - ${error.response?.data?.message || error.message}`);
+        console.log(` API ${i + 1} - Error: ${error.response?.status} - ${error.response?.data?.message || error.message}`);
         results.push({
           api: apiUrl,
           success: false,
@@ -441,13 +441,13 @@ export const testAPI = {
       undefined // Valor undefined
     ];
 
-    console.log('🧪 Probando diferentes formatos de RUN...');
+    console.log(' Probando diferentes formatos de RUN...');
     const results = [];
 
     for (let i = 0; i < runFormats.length; i++) {
       const runValue = runFormats[i];
       try {
-        console.log(`📤 Probando RUN: ${JSON.stringify(runValue)}`);
+        console.log(` Probando RUN: ${JSON.stringify(runValue)}`);
         
         const testUser = {
           name: "Test RUN " + i,
@@ -463,14 +463,14 @@ export const testAPI = {
         }
         
         const response = await api.post('/user', testUser);
-        console.log(`✅ RUN ${JSON.stringify(runValue)}: ÉXITO`);
+        console.log(` RUN ${JSON.stringify(runValue)}: ÉXITO`);
         results.push({ run: runValue, success: true, data: response.data });
         
         // Si uno funciona, salir del loop
         break;
         
       } catch (error) {
-        console.log(`❌ RUN ${JSON.stringify(runValue)}: FALLO - ${error.response?.data?.message}`);
+        console.log(` RUN ${JSON.stringify(runValue)}: FALLO - ${error.response?.data?.message}`);
         results.push({ run: runValue, success: false, error: error.response?.data });
       }
     }
@@ -480,7 +480,7 @@ export const testAPI = {
 
   // Test con las APIs correctas según su propósito
   testCorrectAPIs: async () => {
-    console.log('🔄 Probando APIs con sus funciones correctas...');
+    console.log(' Probando APIs con sus funciones correctas...');
     const results = {
       dataAPI: { success: false, error: null },
       authAPI: { success: false, error: null }
@@ -488,7 +488,7 @@ export const testAPI = {
 
     try {
       // 1. Probar API de datos (usuarios CRUD)
-      console.log('📊 Probando API de datos (CRUD usuarios)...');
+      console.log(' Probando API de datos (CRUD usuarios)...');
       const testUser = {
         name: "Test Data API",
         last_name: "Test", 
@@ -499,11 +499,11 @@ export const testAPI = {
       };
       
       const userResponse = await api.post('/user', testUser);
-      console.log('✅ API de datos: Usuario creado exitosamente');
+      console.log(' API de datos: Usuario creado exitosamente');
       results.dataAPI = { success: true, data: userResponse.data };
 
       // 2. Probar API de autenticación (signup)
-      console.log('🔐 Probando API de autenticación (signup)...');
+      console.log('Probando API de autenticación (signup)...');
       const authUser = {
         name: "Test Auth API",
         email: "authapi" + Date.now() + "@test.com",
@@ -511,13 +511,13 @@ export const testAPI = {
       };
       
       const authResponse = await authApiInstance.post('/auth/signup', authUser);
-      console.log('✅ API de autenticación: Signup exitoso');
+      console.log('API de autenticación: Signup exitoso');
       results.authAPI = { success: true, data: authResponse.data };
 
       return { success: true, results };
 
     } catch (error) {
-      console.error('❌ Error en las pruebas:', error.response?.data || error.message);
+      console.error(' Error en las pruebas:', error.response?.data || error.message);
       
       if (error.config?.baseURL?.includes('OdHOEeXs')) {
         results.dataAPI = { success: false, error: error.response?.data || error.message };
@@ -533,7 +533,7 @@ export const testAPI = {
 // Exponer funciones de prueba globalmente para debugging
 if (typeof window !== 'undefined') {
   window.testAPI = testAPI;
-  console.log('🔧 Funciones de debug disponibles:');
+  console.log(' Funciones de debug disponibles:');
   console.log('- testAPI.testConnection() // Probar conectividad');
   console.log('- testAPI.checkEndpoints() // Verificar endpoints');
   console.log('- testAPI.testUserCreation() // Probar creación de usuario');
@@ -566,14 +566,14 @@ export async function uploadImages(files) {
   
   // Agregar todos los archivos con el mismo nombre 'content'
   fileArray.forEach((file) => {
-    console.log(`� Agregando archivo: ${file.name} (${file.size} bytes)`);
+    console.log(` Agregando archivo: ${file.name} (${file.size} bytes)`);
     formData.append('content', file); // 'content' debe coincidir con Function Stack de Xano
   });
 
   const uploadEndpoint = '/upload/image';
 
   try {
-    console.log(`� Subiendo ${fileArray.length} archivos a Xano...`);
+    console.log(`Subiendo ${fileArray.length} archivos a Xano...`);
 
     // Debug: mostrar contenido de FormData (nombres y tipos)
     try {
@@ -597,13 +597,13 @@ export async function uploadImages(files) {
       timeout: 30000
     });
 
-    console.log('✅ Respuesta de Xano:', response.data);
+    console.log(' Respuesta de Xano:', response.data);
 
     // Xano debería devolver array de objetos con path, name, meta, etc.
     const data = response.data;
     
     if (!Array.isArray(data) || data.length === 0) {
-      console.error('❌ Xano devolvió respuesta vacía o inválida:', data);
+      console.error(' Xano devolvió respuesta vacía o inválida:', data);
       throw new Error('Xano no procesó los archivos correctamente. Revisa el Function Stack.');
     }
 
@@ -613,7 +613,7 @@ export async function uploadImages(files) {
 
     data.forEach((imgObj, index) => {
       if (!imgObj || !imgObj.path) {
-        console.warn(`⚠️ Objeto ${index} sin path:`, imgObj);
+        console.warn(` Objeto ${index} sin path:`, imgObj);
         return;
       }
 
@@ -624,14 +624,14 @@ export async function uploadImages(files) {
       uploadedUrls.push(fullUrl);
       xanoObjects.push(imgObj);
       
-      console.log(`✅ Imagen ${index + 1}: ${imgObj.name} → ${fullUrl}`);
+      console.log(`Imagen ${index + 1}: ${imgObj.name} → ${fullUrl}`);
     });
 
     if (uploadedUrls.length === 0) {
       throw new Error('No se pudieron extraer URLs de la respuesta de Xano');
     }
 
-    console.log(`🎉 ${uploadedUrls.length} imágenes subidas exitosamente`);
+    console.log(` ${uploadedUrls.length} imágenes subidas exitosamente`);
     
     return {
       urls: uploadedUrls,
@@ -639,7 +639,7 @@ export async function uploadImages(files) {
     };
 
   } catch (error) {
-    console.error('❌ Error subiendo archivos a Xano:', error);
+    console.error(' Error subiendo archivos a Xano:', error);
     
     if (error.response?.status === 413) {
       throw new Error('Los archivos son demasiado grandes. Límite de Xano excedido.');
@@ -965,7 +965,7 @@ const mapServiceToXano = (frontendService) => {
       }
     }
     
-    console.log('📤 image_url como JSON para Xano:', mappedService.image_url);
+  console.log('image_url como JSON para Xano:', mappedService.image_url);
   }
 
   return mappedService;
@@ -1156,7 +1156,7 @@ export const usuariosAPI = {
   create: async (userData) => {
     try {
       // NO imprimir userData completo para evitar exponer contraseñas en logs
-        console.log('📝 Registro: iniciando creación de usuario (campos visibles):', { nombre: userData.nombre, apellidos: userData.apellidos, email: userData.email });
+        console.log(' Registro: iniciando creación de usuario (campos visibles):', { nombre: userData.nombre, apellidos: userData.apellidos, email: userData.email });
       
       // Validar datos obligatorios (SIN campo run)
       if (!userData.nombre || !userData.apellidos || !userData.email || !userData.password) {
@@ -1167,22 +1167,22 @@ export const usuariosAPI = {
   const dataToSend = mapUserToXano(userData);
   // Incluir password en texto plano si existe (NO recomendado para producción)
   if (userData.password) dataToSend.password = userData.password;
-      console.log('📤 Datos mapeados para Xano (password oculto) - enviando al backend para hashing seguro');
-      console.log('🔍 Tipos de datos:');
+      console.log(' Datos mapeados para Xano (password oculto) - enviando al backend para hashing seguro');
+      console.log(' Tipos de datos:');
       console.log('  - name:', typeof dataToSend.name, '=', dataToSend.name);
       console.log('  - last_name:', typeof dataToSend.last_name, '=', dataToSend.last_name);
       console.log('  - email:', typeof dataToSend.email, '=', dataToSend.email);
       console.log('  - role_id:', typeof dataToSend.role_id, '=', dataToSend.role_id);
       console.log('  - password:', typeof dataToSend.password, '= [hidden]');
-      console.log(`📡 POST ${ENDPOINTS.USERS}`);
+      console.log(` POST ${ENDPOINTS.USERS}`);
 
       const response = await api.post(ENDPOINTS.USERS, dataToSend);
-      console.log('✅ Usuario creado exitosamente:', response.data);
+      console.log(' Usuario creado exitosamente:', response.data);
       
       // Mapear respuesta de vuelta al formato del frontend
   return mapUserFromXano(response.data);
     } catch (error) {
-      console.error('❌ Error detallado al crear usuario:', {
+      console.error(' Error detallado al crear usuario:', {
         status: error.response?.status,
         statusText: error.response?.statusText,
         data: error.response?.data,
@@ -1253,7 +1253,7 @@ export const authAPI = {
   // Login usando la API de autenticación
   login: async (email, password) => {
     try {
-      console.log('🔐 Intentando login con API de autenticación...');
+  console.log('Intentando login con API de autenticación...');
       
       // Limpiar cualquier token previo
       delete authApiInstance.defaults.headers.common['Authorization'];
@@ -1262,10 +1262,10 @@ export const authAPI = {
         password
       });
 
-      console.log('✅ Login exitoso:', response.data);
+  console.log('Login exitoso:', response.data);
       // Attempt to locate token in multiple possible shapes returned by Xano
       const raw = response.data;
-      console.log('🔍 Estructura de respuesta (top-level):', Array.isArray(raw) ? `Array(${raw.length})` : Object.keys(raw || {}));
+  console.log('Estructura de respuesta (top-level):', Array.isArray(raw) ? `Array(${raw.length})` : Object.keys(raw || {}));
 
       // Common places for tokens: { authToken }, { token }, { accessToken }, or inside an array [ { authToken } ]
       const token = raw?.authToken || raw?.token || raw?.accessToken || raw?.data?.authToken || raw?.data?.token || (Array.isArray(raw) && raw[0] && (raw[0].authToken || raw[0].token || raw[0].accessToken));
@@ -1274,26 +1274,26 @@ export const authAPI = {
         // Configure both axios instances so subsequent requests include the token
         authApiInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
         api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-        console.log('🔑 Token configurado automáticamente en axios (auth & data)');
+  console.log('Token configurado automáticamente en axios (auth & data)');
       } else {
-        console.warn('⚠️ Login respondido sin token detectable. Revisa la configuración del endpoint /auth/login en Xano.');
+  console.warn('Login respondido sin token detectable. Revisa la configuración del endpoint /auth/login en Xano.');
         // Show some useful debugging info without exposing secrets
         try {
-          console.log('📋 Response preview keys/top-level:', Array.isArray(raw) ? `Array(${raw.length})` : Object.keys(raw || {}));
+          console.log('Vista previa de claves/top-level:', Array.isArray(raw) ? `Array(${raw.length})` : Object.keys(raw || {}));
         } catch (e) {
-          console.log('📋 Response raw:', raw);
+          console.log('Response raw:', raw);
         }
       }
 
       return response.data;
     } catch (error) {
-      console.error('❌ Error en login:', error.response?.data || error.message);
-      console.error('📊 Status:', error.response?.status);
-      console.error('📋 Response data:', error.response?.data);
+  console.error('Error en login:', error.response?.data || error.message);
+  console.error('Status:', error.response?.status);
+  console.error('Response data:', error.response?.data);
       
       // Si es error 403 con credenciales válidas, podría ser rate limiting de auth
       if (error.response?.status === 403) {
-        console.log('⚠️ Error 403 detectado - posible rate limiting o acceso denegado en auth API');
+        console.log('Error 403 detectado - posible rate limiting o acceso denegado en auth API');
       }
       
       throw error;
@@ -1303,7 +1303,7 @@ export const authAPI = {
   // Registro usando la API de autenticación
   signup: async (userData) => {
     try {
-      console.log('📝 Intentando registro con API de autenticación...');
+  console.log('Intentando registro con API de autenticación...');
       // Enviar la estructura completa que Xano espera para crear el usuario
       // Incluimos last_name y role_id para que el Function Stack pueda usarlos
       const payload = {
@@ -1315,7 +1315,7 @@ export const authAPI = {
       };
 
       const response = await authApiInstance.post('/auth/signup', payload);
-      console.log('✅ Registro exitoso (auth):', response.data);
+  console.log('Registro exitoso (auth):', response.data);
 
       // Verificación post-signup: asegurar que el record en /user existe y contiene password_hash
       try {
@@ -1344,18 +1344,18 @@ export const authAPI = {
         // Todo OK
         return response.data; // Ya viene con el token
       } catch (verifyErr) {
-        console.error('❌ Verificación post-signup falló:', verifyErr.serverData || verifyErr.message || verifyErr);
+  console.error('Verificación post-signup falló:', verifyErr.serverData || verifyErr.message || verifyErr);
         throw verifyErr;
       }
     } catch (error) {
         // Log básico
-        console.error('❌ Error en registro (authAPI.signup):', error.response?.data || error.message);
+  console.error('Error en registro (authAPI.signup):', error.response?.data || error.message);
         // Si es 403, imprimir detalle completo para debugging (temporal)
         if (error.response?.status === 403) {
           try {
-            console.error('🔍 Detalle 403 (server response):', JSON.stringify(error.response?.data, null, 2));
+            console.error('Detalle 403 (server response):', JSON.stringify(error.response?.data, null, 2));
           } catch (e) {
-            console.error('🔍 Detalle 403 (server response) RAW:', error.response?.data);
+            console.error('Detalle 403 (server response) RAW:', error.response?.data);
           }
         }
         // Xano a veces retorna 403 con message "This account is already in use." and code ERROR_CODE_ACCESS_DENIED
@@ -1408,16 +1408,16 @@ export const authAPI = {
   // Obtener perfil del usuario autenticado
   me: async (token) => {
     try {
-      console.log('👤 Obteniendo perfil de usuario...');
+      console.log(' Obteniendo perfil de usuario...');
       const response = await authApiInstance.get('/auth/me', {
         headers: {
           'Authorization': `Bearer ${token}`
         }
       });
-      console.log('✅ Perfil obtenido:', response.data);
+      console.log('Perfil obtenido:', response.data);
       return mapUserFromXano(response.data);
     } catch (error) {
-      console.error('❌ Error al obtener perfil:', error.response?.data || error.message);
+      console.error(' Error al obtener perfil:', error.response?.data || error.message);
       throw error;
     }
   },
@@ -1577,12 +1577,12 @@ export const blogsAPI = {
   // Obtener todos los blogs - Endpoint: GET /blog
   getAll: async (includeAll = false) => {
     try {
-      console.log(`📡 GET ${ENDPOINTS.BLOGS}`);
+      console.log(` GET ${ENDPOINTS.BLOGS}`);
       const data = await cachedGet(ENDPOINTS.BLOGS);
-      console.log('✅ Blogs obtenidos:', data);
+      console.log(' Blogs obtenidos:', data);
       return (data || []).map(mapBlogFromXano);
     } catch (error) {
-      console.error('❌ Error al obtener blogs:', error.response?.data || error.message);
+      console.error(' Error al obtener blogs:', error.response?.data || error.message);
       throw error;
     }
   },
@@ -1597,12 +1597,12 @@ export const blogsAPI = {
         throw e;
       }
 
-      console.log(`📡 GET ${ENDPOINTS.BLOGS}/${id}`);
+      console.log(` GET ${ENDPOINTS.BLOGS}/${id}`);
       const response = await api.get(`${ENDPOINTS.BLOGS}/${id}`);
-      console.log('✅ Blog obtenido:', response.data);
+      console.log(' Blog obtenido:', response.data);
       return mapBlogFromXano(response.data);
     } catch (error) {
-      console.error('❌ Error al obtener blog:', error.response?.data || error.message);
+      console.error(' Error al obtener blog:', error.response?.data || error.message);
       throw error;
     }
   },
@@ -1610,11 +1610,11 @@ export const blogsAPI = {
   // Crear nuevo blog - Endpoint: POST /blog
   create: async (blogData) => {
     try {
-      console.log('📤 Creando blog:', blogData instanceof FormData ? '[FormData]' : blogData);
+      console.log(' Creando blog:', blogData instanceof FormData ? '[FormData]' : blogData);
 
       // Si recibimos FormData, inspeccionar su contenido para debugging y validar campos
       if (blogData instanceof FormData) {
-        console.log('📡 POST multipart (blog) - inspeccionando FormData antes de enviar');
+        console.log(' POST multipart (blog) - inspeccionando FormData antes de enviar');
         const fdPreview = {};
         for (const pair of blogData.entries()) {
           const [k, v] = pair;
@@ -1627,7 +1627,7 @@ export const blogsAPI = {
             fdPreview[k] = v;
           }
         }
-        console.log('🔎 FormData preview:', fdPreview);
+        console.log(' FormData preview:', fdPreview);
 
         // Validación cliente: campos obligatorios mínimos
         const title = blogData.get('title') || '';
@@ -1638,7 +1638,7 @@ export const blogsAPI = {
 
         // Enviar FormData (no setear Content-Type)
         const response = await api.post(ENDPOINTS.BLOGS, blogData);
-        console.log('✅ Blog creado (multipart):', response.data);
+        console.log(' Blog creado (multipart):', response.data);
         return mapBlogFromXano(response.data);
       }
 
@@ -1653,9 +1653,9 @@ export const blogsAPI = {
         dataToSend.image_url = resolved;
       }
 
-      console.log(`📡 POST ${ENDPOINTS.BLOGS} - payload:`, dataToSend);
+      console.log(` POST ${ENDPOINTS.BLOGS} - payload:`, dataToSend);
       const response = await api.post(ENDPOINTS.BLOGS, dataToSend);
-      console.log('✅ Blog creado (raw response):', response.data);
+      console.log(' Blog creado (raw response):', response.data);
 
       // Normalizar distintas formas de respuesta que Xano puede devolver.
       // Queremos extraer el objeto que contenga el id del blog.
@@ -1699,7 +1699,7 @@ export const blogsAPI = {
       // Si no encontramos candidate, intentamos pasar raw a mapBlogFromXano y confiar en sus defensas
       const toMap = candidate || raw;
       const mapped = mapBlogFromXano(toMap);
-      console.log('🔎 Blog mapeado tras creación (posible null):', mapped);
+      console.log(' Blog mapeado tras creación (posible null):', mapped);
 
       // Si el mapeo no devolvió nada válido, construir un objeto fallback con id
       if (!mapped || !mapped.id) {
@@ -1759,12 +1759,12 @@ export const blogsAPI = {
   // Cambiar estado del blog (solo admin)
   updateStatus: async (id, estado) => {
     try {
-      console.log(`📤 Cambiando estado del blog ${id} a: ${estado}`);
+      console.log(` Cambiando estado del blog ${id} a: ${estado}`);
       const response = await api.put(`${ENDPOINTS.BLOGS}/${id}/estado`, { estado });
-      console.log('✅ Estado del blog actualizado');
+      console.log('Estado del blog actualizado');
       return response.data;
     } catch (error) {
-      console.error('❌ Error al cambiar estado del blog:', error.response?.data || error.message);
+      console.error(' Error al cambiar estado del blog:', error.response?.data || error.message);
       throw error;
     }
   }
@@ -1989,7 +1989,7 @@ export const utils = {
     }
   },
 
-  // 🔑 Funciones de token (alias para compatibilidad)
+  //  Funciones de token (alias para compatibilidad)
   setAuthToken: (token) => tokenUtils.setAuthToken(token),
   clearAuthToken: () => tokenUtils.clearAuthToken(),
   hasToken: () => tokenUtils.hasToken(),
@@ -2016,7 +2016,7 @@ export const utils = {
   }
 };
 
-// 🔑 Utilidades para manejo de tokens
+// Utilidades para manejo de tokens
 export const tokenUtils = {
   // Configurar token para todas las requests
   setAuthToken: (token) => {
@@ -2024,7 +2024,7 @@ export const tokenUtils = {
       // Configurar en ambas instancias de axios
       api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
       authApiInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      console.log('🔑 Token configurado en axios');
+      console.log(' Token configurado en axios');
     }
   },
   
@@ -2032,7 +2032,7 @@ export const tokenUtils = {
   clearAuthToken: () => {
     delete api.defaults.headers.common['Authorization'];
     delete authApiInstance.defaults.headers.common['Authorization'];
-    console.log('🔓 Token eliminado de axios');
+    console.log('Token eliminado de axios');
   },
   
   // Verificar si hay token configurado
@@ -2053,7 +2053,7 @@ api.interceptors.response.use(
   (error) => {
     // Si recibimos 401 y tenemos token, significa que expiró
     if (error.response?.status === 401 && tokenUtils.hasToken()) {
-      console.warn('🔓 Token expirado - limpiando...');
+      console.warn(' Token expirado - limpiando...');
       tokenUtils.clearAuthToken();
       localStorage.removeItem('ambienteFestToken');
       localStorage.removeItem('ambienteFestUser');
@@ -2067,9 +2067,9 @@ api.interceptors.response.use(
 
 export default api;
 
-// 🧪 Función para explorar endpoints disponibles
+//  Función para explorar endpoints disponibles
 export const exploreAvailableEndpoints = async () => {
-  console.log('🔍 Explorando endpoints disponibles...');
+  console.log(' Explorando endpoints disponibles...');
   
   const commonEndpoints = [
     '/user', '/users', '/usuario', '/usuarios',
@@ -2086,24 +2086,24 @@ export const exploreAvailableEndpoints = async () => {
   };
   
   // Test Data API endpoints
-  console.log('📡 Testing Data API endpoints...');
+  console.log(' Testing Data API endpoints...');
   for (const endpoint of commonEndpoints.slice(0, -3)) { // Excluir auth endpoints
     try {
       const response = await api.get(endpoint);
       results.dataAPI[endpoint] = { success: true, status: response.status };
-      console.log(`✅ ${endpoint}: OK (${response.status})`);
+      console.log(` ${endpoint}: OK (${response.status})`);
     } catch (error) {
       results.dataAPI[endpoint] = { 
         success: false, 
         status: error.response?.status || 'ERROR',
         message: error.response?.data?.message || error.message
       };
-      console.log(`❌ ${endpoint}: ${error.response?.status || 'ERROR'}`);
+      console.log(` ${endpoint}: ${error.response?.status || 'ERROR'}`);
     }
   }
   
   // Test Auth API endpoints
-  console.log('🔐 Testing Auth API endpoints...');
+  console.log(' Testing Auth API endpoints...');
   const authEndpoints = ['/auth/login', '/auth/signup', '/auth/me'];
   for (const endpoint of authEndpoints) {
     try {
@@ -2114,7 +2114,7 @@ export const exploreAvailableEndpoints = async () => {
         : await authApiInstance.post(endpoint, testData);
       
       results.authAPI[endpoint] = { success: true, status: response.status };
-      console.log(`✅ ${endpoint}: OK (${response.status})`);
+      console.log(` ${endpoint}: OK (${response.status})`);
     } catch (error) {
       results.authAPI[endpoint] = { 
         success: false, 
@@ -2122,23 +2122,23 @@ export const exploreAvailableEndpoints = async () => {
         message: error.response?.data?.message || error.message
       };
       
-      // 401/400 son respuestas esperadas para auth endpoints
-      const expectedStatuses = [400, 401, 422];
-      const isExpected = expectedStatuses.includes(error.response?.status);
-      console.log(`${isExpected ? '⚠️' : '❌'} ${endpoint}: ${error.response?.status || 'ERROR'} ${isExpected ? '(esperado)' : ''}`);
+  // 401/400 son respuestas esperadas para auth endpoints
+  const expectedStatuses = [400, 401, 422];
+  const isExpected = expectedStatuses.includes(error.response?.status);
+  console.log(`${isExpected ? 'Advertencia' : 'Error'} ${endpoint}: ${error.response?.status || 'ERROR'} ${isExpected ? '(esperado)' : ''}`);
     }
   }
   
   return results;
 };
 
-// 🛠️ Función para corregir el rol del admin
+//  Función para corregir el rol del admin
 export const fixAdminRole = async () => {
-  console.log('🔧 Corrigiendo rol del usuario admin...');
+  console.log('Corrigiendo rol del usuario admin...');
   
   try {
     // 1. Encontrar el usuario admin
-    console.log('🔍 Buscando usuario admin...');
+  console.log('Buscando usuario admin...');
     const usuarios = await usuariosAPI.getAll();
     const admin = usuarios.find(u => u.email === 'admin@ambientefest.cl');
     
@@ -2150,7 +2150,7 @@ export const fixAdminRole = async () => {
       };
     }
     
-    console.log('👤 Usuario admin encontrado:', admin);
+    console.log(' Usuario admin encontrado:', admin);
     
     // 2. Verificar si ya tiene el rol correcto
     if (admin.role_id === 2 || admin.rol_id === 2) {
@@ -2163,14 +2163,14 @@ export const fixAdminRole = async () => {
     }
     
     // 3. Actualizar el rol del admin
-    console.log('🔧 Actualizando rol del admin a role_id: 2...');
+    console.log(' Actualizando rol del admin a role_id: 2...');
     const updateData = {
       role_id: 2  // Establecer como admin
     };
     
     const updatedUser = await usuariosAPI.update(admin.id, updateData);
-    
-    console.log('✅ Rol del admin actualizado exitosamente!');
+  
+    console.log(' Rol del admin actualizado exitosamente!');
     return {
       success: true,
       message: 'Rol del admin corregido exitosamente',
@@ -2181,7 +2181,7 @@ export const fixAdminRole = async () => {
     };
     
   } catch (error) {
-    console.error('❌ Error corrigiendo rol del admin:', error);
+  console.error('Error corrigiendo rol del admin:', error);
     
     const errorDetails = {
       status: error.response?.status,
@@ -2199,13 +2199,13 @@ export const fixAdminRole = async () => {
   }
 };
 
-// 🛠️ Función para crear usuario admin manualmente
+// Función para crear usuario admin manualmente
 export const createAdminUser = async () => {
-  console.log('👑 Creando usuario admin...');
+  console.log('Creando usuario admin...');
   
   try {
     // Primero verificar si ya existe
-    console.log('🔍 Verificando si admin ya existe...');
+  console.log('Verificando si admin ya existe...');
     const usuarios = await usuariosAPI.getAll();
     const existingAdmin = usuarios.find(u => u.email === 'admin@ambientefest.cl');
     
@@ -2219,7 +2219,7 @@ export const createAdminUser = async () => {
     }
     
     // Crear usuario admin SIN campo RUN
-    console.log('👑 Creando nuevo usuario admin...');
+  console.log('Creando nuevo usuario admin...');
     const adminData = {
       name: "Admin",           // Campo requerido
       last_name: "Sistema",    // Campo requerido  
@@ -2229,12 +2229,12 @@ export const createAdminUser = async () => {
       // NO incluir 'run' para evitar el error
     };
     
-    console.log('📤 Datos a enviar:', JSON.stringify(adminData, null, 2));
+  console.log('Datos a enviar:', JSON.stringify(adminData, null, 2));
     
     // Enviar directamente a la API sin el mapeo que incluye RUN
     const response = await api.post(ENDPOINTS.USERS, adminData);
     
-    console.log('✅ Usuario admin creado exitosamente!');
+  console.log('Usuario admin creado exitosamente!');
     return {
       success: true,
       message: 'Usuario admin creado exitosamente',
@@ -2243,7 +2243,7 @@ export const createAdminUser = async () => {
     };
     
   } catch (error) {
-    console.error('❌ Error creando usuario admin:', error);
+    console.error('Error creando usuario admin:', error);
     
     const errorDetails = {
       status: error.response?.status,
@@ -2261,9 +2261,9 @@ export const createAdminUser = async () => {
   }
 };
 
-// 🧪 Test específico para el workflow de Xano
+//  Test específico para el workflow de Xano
 export const testXanoWorkflow = async (email = "admin@ambientefest.cl", password = "admin123") => {
-  console.log('🔧 Testing Xano Workflow específico...');
+  console.log('Testing Xano Workflow específico...');
   
   const results = {
     steps: [],
@@ -2273,7 +2273,7 @@ export const testXanoWorkflow = async (email = "admin@ambientefest.cl", password
   
   try {
     // Paso 1: Verificar si el usuario existe (simular paso 1-2 del workflow)
-    console.log('👤 Paso 1-2: Verificando usuario...');
+  console.log('Paso 1-2: Verificando usuario...');
     try {
       const usuarios = await usuariosAPI.getAll();
       const foundUser = usuarios.find(u => u.email === email);
@@ -2307,7 +2307,7 @@ export const testXanoWorkflow = async (email = "admin@ambientefest.cl", password
     }
     
     // Paso 2: Intentar login completo (pasos 3-5 del workflow)
-    console.log('🔐 Paso 3-5: Login con validación y token...');
+  console.log('Paso 3-5: Login con validación y token...');
     try {
       const loginResponse = await authAPI.login(email, password);
       
@@ -2330,7 +2330,7 @@ export const testXanoWorkflow = async (email = "admin@ambientefest.cl", password
       
       if (hasToken) {
         // Paso 3: Probar el token con endpoint /auth/me
-        console.log('🔍 Probando token con /auth/me...');
+  console.log('Probando token con /auth/me...');
         try {
           const meResponse = await authAPI.me(loginResponse.authToken);
           
@@ -2395,9 +2395,9 @@ export const testXanoWorkflow = async (email = "admin@ambientefest.cl", password
   }
 };
 
-// 🧪 Test completo del sistema de tokens
+//  Test completo del sistema de tokens
 export const testTokenSystem = async (email = "admin@ambientefest.cl", password = "admin123") => {
-  console.log('🔑 Testing sistema completo de tokens...');
+  console.log('Testing sistema completo de tokens...');
   
   const results = [];
   
@@ -2412,7 +2412,7 @@ export const testTokenSystem = async (email = "admin@ambientefest.cl", password 
     });
     
     // Paso 2: Intentar login y obtener token
-    console.log('🔐 Intentando login...');
+  console.log('Intentando login...');
     try {
       const loginResponse = await authAPI.login(email, password);
       
@@ -2430,7 +2430,7 @@ export const testTokenSystem = async (email = "admin@ambientefest.cl", password 
       
       if (token) {
         // Paso 3: Configurar token
-        console.log('🔧 Configurando token...');
+  console.log('Configurando token...');
         tokenUtils.setAuthToken(token);
         
         results.push({
@@ -2441,7 +2441,7 @@ export const testTokenSystem = async (email = "admin@ambientefest.cl", password 
         });
         
         // Paso 4: Probar request con token
-        console.log('📡 Probando request con token...');
+  console.log('Probando request con token...');
         try {
           // Intentar obtener perfil de usuario
           const profileResponse = await authAPI.me(token);
@@ -2483,15 +2483,15 @@ export const testTokenSystem = async (email = "admin@ambientefest.cl", password 
   }
 };
 
-// 🧪 Test específico de login
+//  Test específico de login
 export const testLogin = async (email = "admin@ambientefest.cl", password = "admin123") => {
-  console.log('🔐 Testing login...');
+  console.log('Testing login...');
   
   const results = [];
   
   try {
     // Test 1: Login directo con auth API
-    console.log('🧪 Test 1: Login directo...');
+  console.log('Test 1: Login directo...');
     try {
       const response = await authAPI.login(email, password);
       results.push({
@@ -2499,7 +2499,7 @@ export const testLogin = async (email = "admin@ambientefest.cl", password = "adm
         success: true,
         data: response
       });
-      console.log('✅ Login directo: OK');
+  console.log('Login directo: OK');
     } catch (error) {
       results.push({
         test: 'Login directo',
@@ -2507,11 +2507,11 @@ export const testLogin = async (email = "admin@ambientefest.cl", password = "adm
         status: error.response?.status,
         error: error.response?.data?.message || error.message
       });
-      console.log('❌ Login directo: FAIL');
+  console.log('Login directo: FAIL');
     }
     
     // Test 2: Verificar si el usuario existe en data API
-    console.log('🧪 Test 2: Buscar usuario en data API...');
+  console.log('Test 2: Buscar usuario en data API...');
     try {
       const usuarios = await usuariosAPI.getAll();
       const foundUser = usuarios.find(u => u.email === email);
@@ -2523,9 +2523,9 @@ export const testLogin = async (email = "admin@ambientefest.cl", password = "adm
       });
       
       if (foundUser) {
-        console.log('✅ Usuario encontrado en data API');
+  console.log('Usuario encontrado en data API');
       } else {
-        console.log('❌ Usuario NO encontrado en data API');
+  console.log('Usuario NO encontrado en data API');
       }
     } catch (error) {
       results.push({
@@ -2533,7 +2533,7 @@ export const testLogin = async (email = "admin@ambientefest.cl", password = "adm
         success: false,
         error: error.message
       });
-      console.log('❌ Error buscando usuario en data API');
+  console.log('Error buscando usuario en data API');
     }
     
     return {
@@ -2551,17 +2551,17 @@ export const testLogin = async (email = "admin@ambientefest.cl", password = "adm
   }
 };
 
-// 🧪 Test gentil sin rate limiting
+// Test gentil sin rate limiting
 export const gentleAPITest = async () => {
-  console.log('🕊️ Test gentil de API...');
+  console.log('Test gentil de API...');
   
   try {
     // Solo probar un endpoint para no activar rate limiting
-    console.log('📡 Probando endpoint /service...');
-    const response = await api.get('/service');
+  console.log('Probando endpoint /service...');
+  const response = await api.get('/service');
     
-    console.log('✅ API funciona correctamente!');
-    console.log('📊 Respuesta:', response.data);
+  console.log('API funciona correctamente!');
+  console.log('Respuesta:', response.data);
     
     return {
       success: true,
@@ -2581,7 +2581,7 @@ export const gentleAPITest = async () => {
       };
     }
     
-    console.error('❌ Error en API:', error);
+  console.error('Error en API:', error);
     return {
       success: false,
       message: `Error ${status}: ${message}`,
@@ -2590,9 +2590,9 @@ export const gentleAPITest = async () => {
   }
 };
 
-// 🧪 Test de creación de usuario sin RUN
+//  Test de creación de usuario sin RUN
 export const testUserCreationNoRun = async () => {
-  console.log('👤 Probando creación de usuario sin RUN...');
+  console.log('Probando creación de usuario sin RUN...');
   
   try {
     const testUser = {
@@ -2606,7 +2606,7 @@ export const testUserCreationNoRun = async () => {
     
     const response = await usuariosAPI.create(testUser);
     
-    console.log('✅ Usuario creado exitosamente!');
+  console.log('Usuario creado exitosamente!');
     return {
       success: true,
       message: 'Usuario creado sin problemas',
@@ -2616,7 +2616,7 @@ export const testUserCreationNoRun = async () => {
     const status = error.response?.status;
     const message = error.response?.data?.message || error.message;
     
-    console.error('❌ Error creando usuario:', error);
+  console.error('Error creando usuario:', error);
     return {
       success: false,
       message: `Error ${status}: ${message}`,
@@ -2626,23 +2626,23 @@ export const testUserCreationNoRun = async () => {
   }
 };
 
-// 🧪 Función de test para la API principal (data)
+//  Función de test para la API principal (data)
 export const testMainDataAPI = async () => {
-  console.log('🧪 Testing Main Data API...');
+  console.log('Testing Main Data API...');
   try {
     // Test simple: obtener servicios
     const response = await api.get(ENDPOINTS.SERVICES);
-    console.log('✅ Data API funciona correctamente:', response.data);
+  console.log('Data API funciona correctamente:', response.data);
     return { success: true, data: response.data };
   } catch (error) {
-    console.error('❌ Error en Data API:', error);
+  console.error('Error en Data API:', error);
     return { success: false, error: error.message };
   }
 };
 
-// 🧪 Función de test para la API de autenticación
+// Función de test para la API de autenticación
 export const testAuthAPI = async () => {
-  console.log('🧪 Testing Auth API...');
+  console.log('Testing Auth API...');
   try {
     // Test simple: intentar login con credenciales de prueba
     const testCredentials = {
@@ -2651,29 +2651,29 @@ export const testAuthAPI = async () => {
     };
     
     const response = await authApiInstance.post('/auth/login', testCredentials);
-    console.log('✅ Auth API responde correctamente');
+  console.log('Auth API responde correctamente');
     return { success: true, data: 'Auth API conectada' };
   } catch (error) {
     // Error 401 es esperado con credenciales de prueba
     if (error.response?.status === 401) {
-      console.log('✅ Auth API funciona (401 esperado con credenciales de prueba)');
+      console.log('Auth API funciona (401 esperado con credenciales de prueba)');
       return { success: true, data: 'Auth API conectada' };
     }
-    console.error('❌ Error en Auth API:', error);
+    console.error('Error en Auth API:', error);
     return { success: false, error: error.message };
   }
 };
 
-// 🧪 Test completo de ambas APIs
+//  Test completo de ambas APIs
 export const testBothAPIs = async () => {
-  console.log('🔄 Probando ambas APIs...');
+  console.log('Probando ambas APIs...');
   
   const results = {
     dataAPI: await testMainDataAPI(),
     authAPI: await testAuthAPI()
   };
   
-  console.log('📊 Resultados de tests:', results);
+  console.log('Resultados de tests:', results);
   return results;
 };
 
@@ -2683,11 +2683,11 @@ export const blogCommentsAPI = {
   create: async (commentData) => {
     try {
       // Expect commentData has content, blog_id, user_id, date, created_at
-      console.log('POST', ENDPOINTS.BLOG_COMMENTS, commentData);
+  console.log('POST', ENDPOINTS.BLOG_COMMENTS, commentData);
       const response = await api.post(ENDPOINTS.BLOG_COMMENTS, commentData);
       return response.data;
     } catch (error) {
-      console.error('Error creating blog comment:', error.response?.data || error.message);
+  console.error('Error creando comentario de blog:', error.response?.data || error.message);
       throw error;
     }
   },
